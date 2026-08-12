@@ -1,0 +1,1193 @@
+<!doctype html>
+<html lang="en" data-theme="light">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>aiRA · Processing — agent activity</title>
+
+<!-- Roboto must be loaded explicitly; the token stack names it but does not fetch it. -->
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Roboto:wght@400;500;600&display=swap" rel="stylesheet">
+
+<!-- aiRADS tokens, inlined verbatim so this file stands alone.
+     Source: ~/Desktop/aiRADS/design-system/css/variables.css — re-copy from there
+     rather than editing values here. Nothing below redefines a token. -->
+<style>
+/* ═══════════════════════════════════════════════════════════════
+   Aira Design System — Tokens · v1.1
+   AUTO-GENERATED from tokens/tokens.json — DO NOT EDIT BY HAND.
+   Regenerate with:  node scripts/generate.js
+
+   Two-tier semantic token architecture: primitive palette + semantic light/dark, plus type, spacing, radius/elevation/motion and v3 additions. Built on Roboto, 4px base grid, WCAG AA targets in light and dark. Edit values here, then run: node scripts/generate.js
+   ═══════════════════════════════════════════════════════════════ */
+
+:root { color-scheme: light dark; }
+
+/* 1 · PRIMITIVE PALETTE */
+:root {
+  --aira-slate-25:   #FBFCFD;
+  --aira-slate-50:   #F6F8FA;
+  --aira-slate-100:  #EEF1F4;
+  --aira-slate-200:  #E2E6EB;
+  --aira-slate-300:  #C9D0D9;
+  --aira-slate-400:  #9AA4B2;
+  --aira-slate-500:  #6B7785;
+  --aira-slate-600:  #4D5867;
+  --aira-slate-700:  #364152;
+  --aira-slate-800:  #1F2937;
+  --aira-slate-900:  #111827;
+  --aira-slate-950:  #0A0F1A;
+  --aira-indigo-50:  #EEF0FF;
+  --aira-indigo-100: #DDE0FF;
+  --aira-indigo-200: #BAC1FF;
+  --aira-indigo-300: #8E97FF;
+  --aira-indigo-400: #6268FF;
+  --aira-indigo-500: #4A50EF;
+  --aira-indigo-600: #3438C9;
+  --aira-indigo-700: #252AA0;
+  --aira-indigo-800: #1B2078;
+  --aira-indigo-900: #121757;
+  --aira-violet-50:  #F4EEFF;
+  --aira-violet-100: #E6DAFF;
+  --aira-violet-200: #CDB5FF;
+  --aira-violet-300: #B08CFF;
+  --aira-violet-400: #8E61F2;
+  --aira-violet-500: #6E40D9;
+  --aira-violet-600: #5A2FB8;
+  --aira-violet-700: #46248F;
+  --aira-azure-50:   #E8EEFF;
+  --aira-azure-100:  #CCD8FF;
+  --aira-azure-200:  #9AB1FB;
+  --aira-azure-300:  #6F8DF1;
+  --aira-azure-400:  #4A6FE0;
+  --aira-azure-500:  #3257CC;
+  --aira-azure-600:  #2845A6;
+  --aira-azure-700:  #1E3582;
+  --aira-azure-800:  #15265E;
+  --aira-sky-50:     #E6F1FF;
+  --aira-sky-100:    #C7E1FF;
+  --aira-sky-200:    #8EC1FF;
+  --aira-sky-300:    #5EA8FF;
+  --aira-sky-400:    #3BA7FF;
+  --aira-sky-500:    #1564CC;
+  --aira-sky-600:    #114DA0;
+  --aira-sky-700:    #0D3C7E;
+  --aira-green-50:   #E7F6EC;
+  --aira-green-100:  #C6EAD2;
+  --aira-green-200:  #8FD7A6;
+  --aira-green-300:  #4FBE76;
+  --aira-green-400:  #2A9D55;
+  --aira-green-500:  #1F7A42;
+  --aira-green-600:  #185C32;
+  --aira-green-700:  #103E22;
+  --aira-amber-50:   #FFF6E0;
+  --aira-amber-100:  #FFE5A8;
+  --aira-amber-200:  #FFCB60;
+  --aira-amber-300:  #E89B1A;
+  --aira-amber-400:  #B97300;
+  --aira-amber-500:  #8A5500;
+  --aira-amber-600:  #5C3800;
+  --aira-red-50:     #FFECEC;
+  --aira-red-100:    #FFCFCF;
+  --aira-red-200:    #FF9C9C;
+  --aira-red-300:    #F55959;
+  --aira-red-400:    #D92D2D;
+  --aira-red-500:    #B11E1E;
+  --aira-red-600:    #8A1414;
+  --aira-info-50:    #E5F1FB;
+  --aira-info-100:   #BFDCF5;
+  --aira-info-200:   #6FB0E5;
+  --aira-info-300:   #2E81C7;
+  --aira-info-400:   #1F6AAA;
+  --aira-green-950:  #0E2E1B;
+  --aira-amber-950:  #2E2310;
+  --aira-red-950:    #2E1010;
+  --aira-info-950:   #0F2238;
+  --aira-grad-a:     #6268FF;
+  --aira-grad-b:     #3BA7FF;
+  --aira-gradient:   linear-gradient(in oklch 90deg, #6268FF 0%, #3BA7FF 100%);
+  --aira-grad-dark:  linear-gradient(in oklch 90deg, #6268FF 0%, #3BA7FF 100%);
+  --aira-grad-l1:    linear-gradient(in oklch 90deg, #8E97FF 0%, #5EA8FF 100%);
+  --aira-grad-light: linear-gradient(in oklch 90deg, #DDE0FF 0%, #C7E1FF 100%);
+}
+
+/* 2 · SEMANTIC TOKENS — LIGHT MODE */
+:root, [data-theme="light"] {
+  color-scheme: light;
+
+  --aira-bg-canvas:                var(--aira-slate-50);
+  --aira-bg-surface:               #FFFFFF;
+  --aira-bg-surface-alt:           var(--aira-slate-25);
+  --aira-bg-sunken:                var(--aira-slate-100);
+  --aira-bg-overlay:               rgba(17, 24, 39, 0.48);
+  --aira-bg-hover:                 var(--aira-slate-100);
+  --aira-bg-pressed:               var(--aira-slate-200);
+  --aira-bg-selected:              var(--aira-indigo-50);
+  --aira-bg-disabled:              var(--aira-slate-100);
+  --aira-bg-brand-subtle:          var(--aira-indigo-50);
+  --aira-bg-brand:                 var(--aira-indigo-600);
+  --aira-bg-brand-hover:           var(--aira-indigo-700);
+  --aira-bg-brand-pressed:         var(--aira-indigo-800);
+  --aira-bg-accent-subtle:         var(--aira-violet-50);
+  --aira-bg-accent:                var(--aira-violet-500);
+  --aira-bg-accent-hover:          var(--aira-violet-600);
+  --aira-bg-accent-pressed:        var(--aira-violet-700);
+  --aira-text-accent:              var(--aira-violet-600);
+  --aira-text-on-accent:           #FFFFFF;
+  --aira-border-accent:            var(--aira-violet-500);
+  --aira-text-primary:             var(--aira-slate-900);
+  --aira-text-secondary:           var(--aira-slate-700);
+  --aira-text-tertiary:            var(--aira-slate-500);
+  --aira-text-helper:              var(--aira-slate-500);
+  --aira-text-placeholder:         var(--aira-slate-400);
+  --aira-text-disabled:            var(--aira-slate-400);
+  --aira-text-on-brand:            #FFFFFF;
+  --aira-text-on-success:          #FFFFFF;
+  --aira-text-on-danger:           #FFFFFF;
+  --aira-text-link:                var(--aira-indigo-600);
+  --aira-text-link-hover:          var(--aira-indigo-700);
+  --aira-border-subtle:            var(--aira-slate-100);
+  --aira-border-default:           var(--aira-slate-200);
+  --aira-border-strong:            var(--aira-slate-300);
+  --aira-border-focus:             var(--aira-indigo-600);
+  --aira-border-danger:            var(--aira-red-400);
+  --aira-border-warning:           var(--aira-amber-300);
+  --aira-border-success:           var(--aira-green-400);
+  --aira-status-success-bg:        var(--aira-green-50);
+  --aira-status-success-text:      var(--aira-green-600);
+  --aira-status-warning-bg:        var(--aira-amber-50);
+  --aira-status-warning-text:      var(--aira-amber-500);
+  --aira-status-danger-bg:         var(--aira-red-50);
+  --aira-status-danger-text:       var(--aira-red-500);
+  --aira-status-info-bg:           var(--aira-info-50);
+  --aira-status-info-text:         var(--aira-info-400);
+  --aira-status-neutral-bg:        var(--aira-slate-100);
+  --aira-status-neutral-text:      var(--aira-slate-700);
+  --aira-status-brand-bg:          var(--aira-indigo-50);
+  --aira-status-brand-text:        var(--aira-indigo-700);
+  --aira-status-upcoming-bg:       var(--aira-info-50);
+  --aira-status-upcoming-text:     var(--aira-info-400);
+  --aira-btn-primary-bg:           var(--aira-indigo-600);
+  --aira-btn-primary-bg-hover:     var(--aira-indigo-700);
+  --aira-btn-primary-bg-press:     var(--aira-indigo-800);
+  --aira-btn-primary-text:         #FFFFFF;
+  --aira-btn-secondary-bg:         #FFFFFF;
+  --aira-btn-secondary-bg-hover:   var(--aira-slate-50);
+  --aira-btn-secondary-bg-press:   var(--aira-slate-100);
+  --aira-btn-secondary-text:       var(--aira-slate-900);
+  --aira-btn-secondary-border:     var(--aira-slate-300);
+  --aira-btn-tertiary-bg:          transparent;
+  --aira-btn-tertiary-bg-hover:    var(--aira-slate-100);
+  --aira-btn-tertiary-bg-press:    var(--aira-slate-200);
+  --aira-btn-tertiary-text:        var(--aira-slate-700);
+  --aira-btn-tertiary-border:      var(--aira-slate-300);
+  --aira-btn-danger-bg:            var(--aira-red-400);
+  --aira-btn-danger-bg-hover:      var(--aira-red-500);
+  --aira-btn-danger-bg-press:      var(--aira-red-600);
+  --aira-btn-danger-text:          #FFFFFF;
+  --aira-viz-1:                    var(--aira-indigo-500);
+  --aira-viz-2:                    var(--aira-sky-400);
+  --aira-viz-3:                    var(--aira-green-400);
+  --aira-viz-4:                    #0CA5C0;
+  --aira-viz-5:                    var(--aira-violet-500);
+  --aira-viz-6:                    #B8528B;
+  --aira-viz-grid:                 var(--aira-slate-200);
+  --aira-viz-baseline:             var(--aira-slate-300);
+  --aira-cat-whatsapp:             #25C16F;
+  --aira-cat-push:                 var(--aira-indigo-500);
+  --aira-cat-email:                #0CA5C0;
+  --aira-cat-inapp:                var(--aira-violet-500);
+  --aira-cat-sms:                  #B8528B;
+  --aira-cat-web:                  var(--aira-slate-600);
+  --aira-seq-1:                    var(--aira-indigo-50);
+  --aira-seq-2:                    var(--aira-indigo-100);
+  --aira-seq-3:                    var(--aira-indigo-200);
+  --aira-seq-4:                    var(--aira-indigo-400);
+  --aira-seq-5:                    var(--aira-indigo-600);
+  --aira-seq-6:                    var(--aira-indigo-800);
+  --aira-div-neg-3:                var(--aira-red-500);
+  --aira-div-neg-2:                var(--aira-red-300);
+  --aira-div-neg-1:                var(--aira-red-100);
+  --aira-div-zero:                 var(--aira-slate-50);
+  --aira-div-pos-1:                var(--aira-green-100);
+  --aira-div-pos-2:                var(--aira-green-300);
+  --aira-div-pos-3:                var(--aira-green-500);
+  --aira-delta-positive:           var(--aira-green-500);
+  --aira-delta-negative:           var(--aira-red-500);
+  --aira-table-divider:            var(--aira-border-subtle);
+  --aira-table-action-text:        var(--aira-text-link);
+  --aira-state-ai-thinking-bg:     var(--aira-indigo-50);
+  --aira-state-ai-thinking-border: var(--aira-indigo-200);
+  --aira-state-ai-thinking-text:   var(--aira-indigo-700);
+  --aira-state-ai-generating-dot:  var(--aira-indigo-500);
+  --aira-state-ai-stopped-bg:      var(--aira-slate-100);
+  --aira-state-ai-stopped-text:    var(--aira-slate-600);
+  --aira-state-ai-error-bg:        var(--aira-red-50);
+  --aira-state-ai-error-border:    var(--aira-red-200);
+  --aira-state-ai-error-text:      var(--aira-red-500);
+  --aira-state-ai-proposed-bg:     var(--aira-amber-50);
+  --aira-state-ai-proposed-border: var(--aira-amber-300);
+  --aira-state-ai-proposed-text:   var(--aira-amber-600);
+  --aira-tooltip-bg:               var(--aira-slate-700);
+  --aira-tooltip-text:             #FFFFFF;
+  --aira-avatar-grad:              linear-gradient(in oklch 135deg, var(--aira-indigo-400) 0%, var(--aira-sky-400) 100%);
+}
+
+/* 3 · SEMANTIC TOKENS — DARK MODE */
+[data-theme="dark"] {
+  color-scheme: dark;
+
+  --aira-bg-canvas:                #0E1424;
+  --aira-bg-surface:               #131B2C;
+  --aira-bg-surface-alt:           #182135;
+  --aira-bg-sunken:                #0A101C;
+  --aira-bg-overlay:               rgba(0, 0, 0, 0.60);
+  --aira-bg-hover:                 #1C2640;
+  --aira-bg-pressed:               #243054;
+  --aira-bg-selected:              #1F2A55;
+  --aira-bg-disabled:              #1A2238;
+  --aira-bg-brand-subtle:          #1F2A55;
+  --aira-bg-brand:                 var(--aira-indigo-400);
+  --aira-bg-brand-hover:           var(--aira-indigo-300);
+  --aira-bg-brand-pressed:         var(--aira-indigo-200);
+  --aira-bg-accent-subtle:         #2A1A4D;
+  --aira-bg-accent:                var(--aira-violet-300);
+  --aira-bg-accent-hover:          var(--aira-violet-200);
+  --aira-bg-accent-pressed:        var(--aira-violet-100);
+  --aira-text-accent:              var(--aira-violet-200);
+  --aira-text-on-accent:           #0A0F1A;
+  --aira-border-accent:            var(--aira-violet-300);
+  --aira-text-primary:             #F4F6FA;
+  --aira-text-secondary:           #C8CFDB;
+  --aira-text-tertiary:            #94A0B4;
+  --aira-text-helper:              #94A0B4;
+  --aira-text-placeholder:         #6B7785;
+  --aira-text-disabled:            #5A6678;
+  --aira-text-on-brand:            #0A0F1A;
+  --aira-text-on-success:          #06120B;
+  --aira-text-on-danger:           #1A0606;
+  --aira-text-link:                var(--aira-indigo-300);
+  --aira-text-link-hover:          var(--aira-indigo-200);
+  --aira-border-subtle:            #1F2940;
+  --aira-border-default:           #2A3654;
+  --aira-border-strong:            #3A4870;
+  --aira-border-focus:             var(--aira-indigo-300);
+  --aira-border-danger:            var(--aira-red-300);
+  --aira-border-warning:           #F0B95B;
+  --aira-border-success:           #6FD995;
+  --aira-status-success-bg:        var(--aira-green-950);
+  --aira-status-success-text:      #6FD995;
+  --aira-status-warning-bg:        var(--aira-amber-950);
+  --aira-status-warning-text:      #F0B95B;
+  --aira-status-danger-bg:         var(--aira-red-950);
+  --aira-status-danger-text:       #F58B8B;
+  --aira-status-info-bg:           var(--aira-info-950);
+  --aira-status-info-text:         #7DBEEC;
+  --aira-status-neutral-bg:        var(--aira-bg-hover);
+  --aira-status-neutral-text:      var(--aira-text-secondary);
+  --aira-status-brand-bg:          var(--aira-bg-brand-subtle);
+  --aira-status-brand-text:        #BCC4FF;
+  --aira-status-upcoming-bg:       var(--aira-info-950);
+  --aira-status-upcoming-text:     #7DBEEC;
+  --aira-btn-primary-bg:           var(--aira-indigo-500);
+  --aira-btn-primary-bg-hover:     var(--aira-indigo-400);
+  --aira-btn-primary-bg-press:     var(--aira-indigo-300);
+  --aira-btn-primary-text:         #FFFFFF;
+  --aira-btn-secondary-bg:         #182135;
+  --aira-btn-secondary-bg-hover:   #1C2640;
+  --aira-btn-secondary-bg-press:   #243054;
+  --aira-btn-secondary-text:       #F4F6FA;
+  --aira-btn-secondary-border:     #3A4870;
+  --aira-btn-tertiary-bg:          transparent;
+  --aira-btn-tertiary-bg-hover:    #1C2640;
+  --aira-btn-tertiary-bg-press:    #243054;
+  --aira-btn-tertiary-text:        #C8CFDB;
+  --aira-btn-tertiary-border:      #3A4870;
+  --aira-btn-danger-bg:            var(--aira-red-400);
+  --aira-btn-danger-bg-hover:      var(--aira-red-300);
+  --aira-btn-danger-bg-press:      var(--aira-red-200);
+  --aira-btn-danger-text:          #FFFFFF;
+  --aira-viz-1:                    var(--aira-indigo-300);
+  --aira-viz-2:                    var(--aira-sky-300);
+  --aira-viz-3:                    var(--aira-green-300);
+  --aira-viz-4:                    #3AD2E8;
+  --aira-viz-5:                    var(--aira-violet-300);
+  --aira-viz-6:                    #E08AB7;
+  --aira-viz-grid:                 #2A3654;
+  --aira-viz-baseline:             #3A4870;
+  --aira-cat-whatsapp:             #4FD98D;
+  --aira-cat-push:                 var(--aira-indigo-300);
+  --aira-cat-email:                #3AD2E8;
+  --aira-cat-inapp:                var(--aira-violet-300);
+  --aira-cat-sms:                  #E08AB7;
+  --aira-cat-web:                  var(--aira-slate-400);
+  --aira-seq-1:                    #1A2238;
+  --aira-seq-2:                    #1F2A55;
+  --aira-seq-3:                    #252AA0;
+  --aira-seq-4:                    var(--aira-indigo-500);
+  --aira-seq-5:                    var(--aira-indigo-300);
+  --aira-seq-6:                    var(--aira-indigo-100);
+  --aira-div-neg-3:                var(--aira-red-300);
+  --aira-div-neg-2:                #F58B8B;
+  --aira-div-neg-1:                #5A1818;
+  --aira-div-zero:                 #1C2640;
+  --aira-div-pos-1:                #143524;
+  --aira-div-pos-2:                var(--aira-green-300);
+  --aira-div-pos-3:                #6FD995;
+  --aira-delta-positive:           #6FD995;
+  --aira-delta-negative:           var(--aira-red-300);
+  --aira-table-divider:            var(--aira-border-subtle);
+  --aira-table-action-text:        var(--aira-text-link);
+  --aira-state-ai-thinking-bg:     #1F2A55;
+  --aira-state-ai-thinking-border: var(--aira-indigo-700);
+  --aira-state-ai-thinking-text:   var(--aira-indigo-200);
+  --aira-state-ai-generating-dot:  var(--aira-indigo-300);
+  --aira-state-ai-stopped-bg:      #1C2640;
+  --aira-state-ai-stopped-text:    var(--aira-slate-400);
+  --aira-state-ai-error-bg:        var(--aira-red-950);
+  --aira-state-ai-error-border:    var(--aira-red-600);
+  --aira-state-ai-error-text:      var(--aira-red-300);
+  --aira-state-ai-proposed-bg:     var(--aira-amber-950);
+  --aira-state-ai-proposed-border: var(--aira-amber-600);
+  --aira-state-ai-proposed-text:   var(--aira-amber-300);
+  --aira-tooltip-bg:               var(--aira-slate-100);
+  --aira-tooltip-text:             var(--aira-slate-900);
+  --aira-avatar-grad:              linear-gradient(in oklch 135deg, var(--aira-indigo-300) 0%, var(--aira-sky-300) 100%);
+}
+
+/* 4 · TYPE — Roboto, single ramp */
+:root {
+  --aira-font-sans:             'Roboto', -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
+  --aira-font-mono:             ui-monospace, 'SF Mono', 'Roboto Mono', Menlo, Consolas, monospace;
+  --aira-fw-regular:            400;
+  --aira-fw-medium:             500;
+  --aira-fw-semibold:           600;
+  --aira-t-display-lg:          var(--aira-fw-semibold) 40px/48px var(--aira-font-sans);
+  --aira-t-display-lg-tracking: -0.02em;
+  --aira-t-display-md:          var(--aira-fw-semibold) 32px/40px var(--aira-font-sans);
+  --aira-t-display-md-tracking: -0.015em;
+  --aira-t-h1:                  var(--aira-fw-semibold) 28px/36px var(--aira-font-sans);
+  --aira-t-h1-tracking:         -0.01em;
+  --aira-t-h2:                  var(--aira-fw-semibold) 22px/30px var(--aira-font-sans);
+  --aira-t-h2-tracking:         -0.005em;
+  --aira-t-h3:                  var(--aira-fw-semibold) 18px/26px var(--aira-font-sans);
+  --aira-t-h3-tracking:         0;
+  --aira-t-h4:                  var(--aira-fw-semibold) 16px/24px var(--aira-font-sans);
+  --aira-t-h4-tracking:         0;
+  --aira-t-body-lg:             400 16px/26px var(--aira-font-sans);
+  --aira-t-body-md:             400 14px/22px var(--aira-font-sans);
+  --aira-t-body-sm:             400 13px/20px var(--aira-font-sans);
+  --aira-t-label-lg:            500 15px/22px var(--aira-font-sans);
+  --aira-t-label-md:            500 14px/20px var(--aira-font-sans);
+  --aira-t-label-sm:            500 12px/16px var(--aira-font-sans);
+  --aira-t-caption:             400 12px/16px var(--aira-font-sans);
+  --aira-t-overline:            500 11px/16px var(--aira-font-sans);
+  --aira-t-overline-tracking:   0.08em;
+  --aira-t-code:                400 13px/20px var(--aira-font-mono);
+}
+
+/* 5 · SPACING — 4px base */
+:root {
+  --aira-sp-0:  0;
+  --aira-sp-1:  4px;
+  --aira-sp-2:  8px;
+  --aira-sp-3:  12px;
+  --aira-sp-4:  16px;
+  --aira-sp-5:  20px;
+  --aira-sp-6:  24px;
+  --aira-sp-8:  32px;
+  --aira-sp-10: 40px;
+  --aira-sp-12: 48px;
+  --aira-sp-16: 64px;
+  --aira-sp-20: 80px;
+}
+
+/* 6 · RADIUS · ELEVATION · MOTION */
+:root {
+  --aira-radius-xs:      4px;
+  --aira-radius-sm:      6px;
+  --aira-radius-md:      8px;
+  --aira-radius-lg:      12px;
+  --aira-radius-xl:      16px;
+  --aira-radius-2xl:     20px;
+  --aira-radius-pill:    999px;
+  --aira-radius-circle:  50%;
+  --aira-shadow-xs:      0 1px 2px rgba(17, 24, 39, 0.06);
+  --aira-shadow-sm:      0 1px 3px rgba(17, 24, 39, 0.08), 0 1px 2px rgba(17, 24, 39, 0.04);
+  --aira-shadow-md:      0 4px 8px -2px rgba(17, 24, 39, 0.10), 0 2px 4px -2px rgba(17, 24, 39, 0.06);
+  --aira-shadow-lg:      0 12px 24px -6px rgba(17, 24, 39, 0.14), 0 4px 8px -4px rgba(17, 24, 39, 0.08);
+  --aira-shadow-focus:   0 0 0 3px rgba(52, 56, 201, 0.32);
+  --aira-motion-fast:    120ms cubic-bezier(0.4, 0, 0.2, 1);
+  --aira-motion-base:    200ms cubic-bezier(0.4, 0, 0.2, 1);
+  --aira-motion-slow:    320ms cubic-bezier(0.4, 0, 0.2, 1);
+  --aira-motion-reduced: 0.001ms;
+  --aira-topbar-h:       56px;
+  --aira-scroll-offset:  64px;
+}
+
+/* 6 · RADIUS · ELEVATION · MOTION */
+[data-theme="dark"] {
+  --aira-shadow-xs:    0 1px 2px rgba(0, 0, 0, 0.40);
+  --aira-shadow-sm:    0 1px 3px rgba(0, 0, 0, 0.45), 0 1px 2px rgba(0, 0, 0, 0.30);
+  --aira-shadow-md:    0 4px 8px -2px rgba(0, 0, 0, 0.55), 0 2px 4px -2px rgba(0, 0, 0, 0.35);
+  --aira-shadow-lg:    0 12px 24px -6px rgba(0, 0, 0, 0.65), 0 4px 8px -4px rgba(0, 0, 0, 0.45);
+  --aira-shadow-focus: 0 0 0 3px rgba(149, 161, 255, 0.40);
+}
+
+/* 10 · v3 ADDITIONS — AI disclosure, citation (+ hover), diff, — code, safe-area, approval status (incl. Upcoming) */
+:root, [data-theme="light"] {
+  --aira-ai-accent:              var(--aira-violet-600);
+  --aira-ai-accent-surface:      var(--aira-violet-50);
+  --aira-ai-accent-border:       var(--aira-violet-200);
+  --aira-ai-on-accent:           #FFFFFF;
+  --aira-citation-bg:            var(--aira-slate-50);
+  --aira-citation-bg-hover:      var(--aira-indigo-50);
+  --aira-citation-border:        var(--aira-slate-200);
+  --aira-citation-border-hover:  var(--aira-indigo-400);
+  --aira-citation-text:          var(--aira-slate-700);
+  --aira-citation-text-hover:    var(--aira-indigo-700);
+  --aira-citation-icon:          var(--aira-slate-500);
+  --aira-diff-add-bg:            #E7F6EC;
+  --aira-diff-add-fg:            var(--aira-green-600);
+  --aira-diff-add-marker:        var(--aira-green-400);
+  --aira-diff-remove-bg:         #FFECEC;
+  --aira-diff-remove-fg:         var(--aira-red-500);
+  --aira-diff-remove-marker:     var(--aira-red-400);
+  --aira-diff-context-bg:        var(--aira-bg-surface);
+  --aira-diff-context-fg:        var(--aira-text-secondary);
+  --aira-diff-gutter-bg:         var(--aira-slate-50);
+  --aira-diff-gutter-fg:         var(--aira-slate-500);
+  --aira-code-bg:                var(--aira-slate-50);
+  --aira-code-bg-inline:         var(--aira-slate-100);
+  --aira-code-border:            var(--aira-slate-200);
+  --aira-code-fg:                var(--aira-slate-900);
+  --aira-syntax-keyword:         var(--aira-indigo-700);
+  --aira-syntax-string:          var(--aira-green-600);
+  --aira-syntax-number:          var(--aira-amber-500);
+  --aira-syntax-comment:         var(--aira-slate-500);
+  --aira-syntax-operator:        var(--aira-slate-700);
+  --aira-syntax-function:        var(--aira-violet-600);
+  --aira-syntax-punctuation:     var(--aira-slate-600);
+  --aira-safe-top:               env(safe-area-inset-top, 0px);
+  --aira-safe-bottom:            env(safe-area-inset-bottom, 0px);
+  --aira-safe-left:              env(safe-area-inset-left, 0px);
+  --aira-safe-right:             env(safe-area-inset-right, 0px);
+  --aira-approval-draft-bg:      var(--aira-slate-100);
+  --aira-approval-draft-text:    var(--aira-slate-700);
+  --aira-approval-awaiting-bg:   var(--aira-amber-50);
+  --aira-approval-awaiting-text: var(--aira-amber-500);
+  --aira-approval-upcoming-bg:   var(--aira-info-50);
+  --aira-approval-upcoming-text: var(--aira-info-400);
+  --aira-approval-approved-bg:   var(--aira-green-50);
+  --aira-approval-approved-text: var(--aira-green-600);
+  --aira-approval-live-bg:       var(--aira-indigo-50);
+  --aira-approval-live-text:     var(--aira-indigo-700);
+  --aira-approval-rejected-bg:   var(--aira-red-50);
+  --aira-approval-rejected-text: var(--aira-red-500);
+}
+
+/* 10 · v3 ADDITIONS — AI disclosure, citation (+ hover), diff, — code, safe-area, approval status (incl. Upcoming) */
+[data-theme="dark"] {
+  --aira-ai-accent:              var(--aira-violet-200);
+  --aira-ai-accent-surface:      #2A1A4D;
+  --aira-ai-accent-border:       var(--aira-violet-400);
+  --aira-ai-on-accent:           #0A0F1A;
+  --aira-citation-bg:            #182135;
+  --aira-citation-bg-hover:      #1F2A55;
+  --aira-citation-border:        #2A3654;
+  --aira-citation-border-hover:  var(--aira-indigo-300);
+  --aira-citation-text:          #C8CFDB;
+  --aira-citation-text-hover:    #BCC4FF;
+  --aira-citation-icon:          var(--aira-slate-400);
+  --aira-diff-add-bg:            #0E2E1B;
+  --aira-diff-add-fg:            #6FD995;
+  --aira-diff-add-marker:        var(--aira-green-300);
+  --aira-diff-remove-bg:         #2E1010;
+  --aira-diff-remove-fg:         #F58B8B;
+  --aira-diff-remove-marker:     var(--aira-red-300);
+  --aira-diff-context-bg:        var(--aira-bg-surface);
+  --aira-diff-context-fg:        var(--aira-text-secondary);
+  --aira-diff-gutter-bg:         #0A101C;
+  --aira-diff-gutter-fg:         var(--aira-slate-400);
+  --aira-code-bg:                #0A101C;
+  --aira-code-bg-inline:         #182135;
+  --aira-code-border:            #2A3654;
+  --aira-code-fg:                #F4F6FA;
+  --aira-syntax-keyword:         var(--aira-indigo-200);
+  --aira-syntax-string:          #6FD995;
+  --aira-syntax-number:          #F0B95B;
+  --aira-syntax-comment:         var(--aira-slate-400);
+  --aira-syntax-operator:        #C8CFDB;
+  --aira-syntax-function:        var(--aira-violet-200);
+  --aira-syntax-punctuation:     var(--aira-slate-300);
+  --aira-approval-draft-bg:      #1C2640;
+  --aira-approval-draft-text:    #C8CFDB;
+  --aira-approval-awaiting-bg:   #2E2310;
+  --aira-approval-awaiting-text: #F0B95B;
+  --aira-approval-upcoming-bg:   var(--aira-info-950);
+  --aira-approval-upcoming-text: #7DBEEC;
+  --aira-approval-approved-bg:   #0E2E1B;
+  --aira-approval-approved-text: #6FD995;
+  --aira-approval-live-bg:       #1F2A55;
+  --aira-approval-live-text:     #BCC4FF;
+  --aira-approval-rejected-bg:   #2E1010;
+  --aira-approval-rejected-text: #F58B8B;
+}
+
+/* 11 · CONVERSATIONAL SHELL SURFACES — chat + artifact (light) */
+:root, [data-theme="light"] {
+  --aira-surface-rail-bg:          var(--aira-bg-surface);
+  --aira-surface-chat-bg:          var(--aira-bg-canvas);
+  --aira-surface-artifact-bg:      var(--aira-bg-surface-alt);
+  --aira-surface-artifact-card-bg: var(--aira-bg-surface);
+  --aira-on-shell-primary:         var(--aira-text-primary);
+  --aira-on-shell-secondary:       var(--aira-text-secondary);
+  --aira-on-shell-tertiary:        var(--aira-text-tertiary);
+}
+
+/* 12 · SEMANTIC — developer Storybook parity (bg / text / border) */
+:root, [data-theme="light"] {
+  --aira-bg-default:   #FFFFFF;
+  --aira-bg-subtle:    var(--aira-slate-50);
+  --aira-bg-muted:     var(--aira-slate-100);
+  --aira-bg-inverse:   var(--aira-slate-900);
+  --aira-bg-elevated:  var(--aira-bg-surface);
+  --aira-text-inverse: #FFFFFF;
+  --aira-text-danger:  var(--aira-status-danger-text);
+  --aira-text-success: var(--aira-status-success-text);
+  --aira-text-warning: var(--aira-status-warning-text);
+  --aira-border-brand: var(--aira-indigo-600);
+}
+
+/* 12 · SEMANTIC — developer Storybook parity (dark overrides) */
+[data-theme="dark"] {
+  --aira-bg-default:   #0E1424;
+  --aira-bg-subtle:    var(--aira-slate-900);
+  --aira-bg-muted:     var(--aira-slate-800);
+  --aira-bg-inverse:   #FFFFFF;
+  --aira-text-inverse: var(--aira-slate-900);
+  --aira-border-brand: var(--aira-indigo-400);
+}
+
+/* 13 · ADAPTIVE LAYOUT — size classes, z-scale, density, measure, regions */
+:root {
+  --aira-size-medium:        600px;
+  --aira-size-expanded:      1024px;
+  --aira-size-wide:          1440px;
+  --aira-size-ultrawide:     1920px;
+  --aira-z-base:             0;
+  --aira-z-sticky:           100;
+  --aira-z-nav:              200;
+  --aira-z-dropdown:         400;
+  --aira-z-popover:          600;
+  --aira-z-toast:            800;
+  --aira-z-modal:            1000;
+  --aira-z-toast-over-modal: 1200;
+  --aira-density:            1;
+  --aira-density-tight:      0.875;
+  --aira-density-loose:      1.125;
+  --aira-gap:                calc(var(--aira-sp-4) * var(--aira-density));
+  --aira-gap-tight:          calc(var(--aira-sp-2) * var(--aira-density));
+  --aira-gap-loose:          calc(var(--aira-sp-6) * var(--aira-density));
+  --aira-measure:            72ch;
+  --aira-measure-narrow:     56ch;
+  --aira-measure-wide:       88ch;
+  --aira-region-nav-w:       260px;
+  --aira-region-context-w:   360px;
+  --aira-region-assistant-w: 400px;
+  --aira-region-min:         0;
+}
+
+/* 13b · ADAPTIVE LAYOUT — density mode hook (compact) */
+[data-density="compact"] {
+  --aira-density: var(--aira-density-tight);
+}
+
+/* 13b · ADAPTIVE LAYOUT — density mode hook (spacious) */
+[data-density="spacious"] {
+  --aira-density: var(--aira-density-loose);
+}
+</style>
+
+<style>
+/* ============================================================
+   AiraAgentActivity — multi-step list variant
+   Tokens only. Every value below resolves from variables.css.
+   ============================================================ */
+
+*, *::before, *::after { box-sizing: border-box; }
+
+body {
+  margin: 0;
+  background: var(--aira-bg-canvas);
+  color: var(--aira-text-primary);
+  font: var(--aira-t-body-md);
+  -webkit-font-smoothing: antialiased;
+  padding: var(--aira-sp-8) var(--aira-sp-6);
+  padding-bottom: calc(var(--aira-sp-8) + var(--aira-safe-bottom, 0px));
+}
+
+.sr-only {
+  position: absolute; width: 1px; height: 1px;
+  padding: 0; margin: -1px; overflow: hidden;
+  clip: rect(0 0 0 0); clip-path: inset(50%); white-space: nowrap;
+}
+
+:where(button):focus-visible,
+:where(a):focus-visible {
+  outline: 2px solid var(--aira-border-focus);
+  outline-offset: 2px;
+  border-radius: var(--aira-radius-xs);
+}
+
+/* ---------- demo chrome (not part of the component) ---------- */
+
+.demo {
+  max-width: 880px;   /* demo page shell only — not part of the component */
+  margin: 0 auto;
+}
+.demo-bar {
+  display: flex; align-items: center; gap: var(--aira-sp-2);
+  margin-bottom: var(--aira-sp-5);
+  flex-wrap: wrap;
+}
+.demo-bar h1 {
+  font: var(--aira-t-h4);
+  letter-spacing: var(--aira-t-h4-tracking);
+  margin: 0 auto 0 0;
+  color: var(--aira-text-primary);
+}
+.btn {
+  font: var(--aira-t-label-md);
+  height: 32px; padding-inline: var(--aira-sp-3);
+  border-radius: var(--aira-radius-sm);
+  background: var(--aira-btn-secondary-bg);
+  color: var(--aira-btn-secondary-text);
+  border: 1px solid var(--aira-btn-secondary-border);
+  cursor: pointer;
+  transition: background var(--aira-motion-fast);
+}
+.btn:hover { background: var(--aira-btn-secondary-bg-hover); }
+.btn:active { background: var(--aira-btn-secondary-bg-press); }
+
+/* ---------- artifact panel (context for the card) ---------- */
+
+.artifact {
+  background: var(--aira-bg-canvas);
+  border: 1px solid var(--aira-border-subtle);
+  border-radius: var(--aira-radius-lg);
+  padding: var(--aira-sp-5);
+  min-height: 460px;  /* demo: holds the panel steady while the card resizes */
+  display: flex;
+  flex-direction: column;
+  gap: var(--aira-sp-6);
+}
+.artifact-head {
+  display: flex; align-items: center; gap: var(--aira-sp-2);
+  font: var(--aira-t-label-md);
+  color: var(--aira-text-secondary);
+}
+.artifact-head .caret { color: var(--aira-text-tertiary); }
+.artifact-body {
+  flex: 1;
+  display: flex; align-items: center; justify-content: center;
+}
+
+/* ============================================================
+   The component
+   ============================================================ */
+
+.aira-activity {
+  inline-size: 100%;
+  max-inline-size: 520px;   /* measure cap, not spacing — keeps step labels on one line */
+  /* Card-inside-artifact surface, per the surface map. The --aira-state-ai-thinking-*
+     pair reads as a heavy lavender wash at this size; brand colour is spent on the
+     spinner, the rail and the progress fill instead. */
+  background: var(--aira-bg-surface);
+  border: 1px solid var(--aira-border-default);
+  border-radius: var(--aira-radius-lg);
+  padding: var(--aira-sp-4);
+  transition: opacity var(--aira-motion-base), transform var(--aira-motion-base);
+}
+
+/* The panel has no settled state — the last check is the last thing you see, then it
+   leaves and the result takes its place. Removal is unconditional (a timer, not the
+   transition ending), so a stalled transition cannot leave it stranded on screen. */
+.aira-activity.is-leaving { opacity: 0; transform: translateY(-4px); }
+.aira-activity.is-gone { display: none; }
+
+/* --- header --- */
+
+.act-head {
+  display: flex; align-items: center; gap: var(--aira-sp-2);
+}
+/* The mark is the one place the gradient is allowed, and it is the only place the
+   primitive ramp is referenced directly — the DS ships these stops as raw hex.
+   This build is light-only (the page is pinned to data-theme="light"); the dark
+   pair is kept so the mark stays correct if the panel is ever dropped on a dark
+   surface, which is the one rule about it that cannot be re-derived later. */
+.act-mark { flex: none; display: block; }
+.act-mark .grad-a { stop-color: var(--aira-indigo-400); }
+.act-mark .grad-b { stop-color: var(--aira-sky-400); }
+[data-theme="dark"] .act-mark .grad-a { stop-color: var(--aira-indigo-300); }
+[data-theme="dark"] .act-mark .grad-b { stop-color: var(--aira-sky-300); }
+.act-title {
+  font: var(--aira-t-label-lg);
+  color: var(--aira-text-primary);
+  margin: 0;
+}
+.act-meta {
+  margin-inline-start: auto;
+  font: var(--aira-t-caption);
+  color: var(--aira-text-secondary);
+  font-variant-numeric: tabular-nums;
+  display: flex; align-items: center; gap: var(--aira-sp-1);
+}
+.act-meta .sep { opacity: 0.5; }
+
+.act-toggle {
+  flex: none;
+  inline-size: 28px; block-size: 28px;
+  display: grid; place-items: center;
+  margin-inline-start: var(--aira-sp-1);
+  border: 0; border-radius: var(--aira-radius-sm);
+  background: transparent;
+  color: var(--aira-text-secondary);
+  cursor: pointer;
+  transition: background var(--aira-motion-fast);
+}
+.act-toggle:hover { background: var(--aira-bg-hover); }
+.act-toggle svg { transition: transform var(--aira-motion-base); }
+.aira-activity.is-collapsed .act-toggle svg { transform: rotate(-90deg); }
+
+/* --- step list ---
+   No progress bar: the checked-off rows and the "n of 6" count already say how far
+   along the work is, and a third reading of the same number is noise. */
+
+.act-steps {
+  list-style: none;
+  margin: var(--aira-sp-3) 0 0;
+  padding: 0;
+}
+.aira-activity.is-collapsed .act-steps,
+.aira-activity.is-collapsed .act-note { display: none; }
+
+.step {
+  position: relative;
+  display: flex; align-items: flex-start; gap: var(--aira-sp-3);
+  padding-block: var(--aira-sp-2);
+  opacity: 0;
+  animation: rowIn var(--aira-motion-base) both;
+  animation-delay: var(--enter, 0ms);
+}
+@keyframes rowIn {
+  from { opacity: 0; transform: translateY(4px); }
+  to   { opacity: 1; transform: none; }
+}
+/* safety net: once the stagger window has passed, rows are visible whether or not
+   the entrance animation ever got a frame to run in */
+.act-steps.is-settled .step { opacity: 1; animation: none; }
+
+/* connector rail: track + brand fill that runs while the step is active */
+.step::before,
+.step::after {
+  content: "";
+  position: absolute;
+  inset-inline-start: 9px;      /* optical offset: centres a 2px rail in the 20px glyph column */
+  inset-block-start: 28px;      /* glyph bottom: sp-2 padding + 20px glyph */
+  inline-size: 2px;
+  border-radius: var(--aira-radius-pill);
+}
+.step::before {
+  inset-block-end: calc(-1 * var(--aira-sp-2));
+  background: var(--aira-border-default);
+}
+.step::after {
+  block-size: 0;
+  background: var(--aira-bg-brand);
+  transition: block-size var(--dur, 1s) linear;
+}
+.step:last-child::before,
+.step:last-child::after { display: none; }
+.step.is-active::after { block-size: calc(100% - 28px + var(--aira-sp-2)); }
+.step.is-done::after   { block-size: calc(100% - 28px + var(--aira-sp-2)); transition-duration: var(--aira-motion-fast); }
+
+/* --- glyphs --- */
+
+.glyph {
+  flex: none;
+  inline-size: 20px; block-size: 20px;
+  display: grid; place-items: center;
+  color: var(--aira-text-tertiary);
+}
+/* the ring is the only thing marking a pending step, so it needs the 3:1
+   non-text ratio — --aira-border-strong does not reach it on this surface */
+.glyph .ring {
+  inline-size: 12px; block-size: 12px;
+  border: 2px solid var(--aira-text-tertiary);
+  border-radius: var(--aira-radius-circle);
+}
+.glyph .spin {
+  inline-size: 16px; block-size: 16px;
+  border: 2px solid var(--aira-border-default);
+  border-top-color: var(--aira-bg-brand);
+  border-radius: var(--aira-radius-circle);
+  animation: spin 900ms linear infinite;
+}
+@keyframes spin { to { transform: rotate(360deg); } }
+
+.glyph .check {
+  color: var(--aira-status-success-text);
+  animation: pop var(--aira-motion-base) cubic-bezier(0.2, 0.9, 0.3, 1.2) both;
+}
+@keyframes pop {
+  from { transform: scale(0.6); opacity: 0; }
+  to   { transform: none; opacity: 1; }
+}
+
+/* --- label --- */
+
+.step-body {
+  flex: 1;
+  display: flex; align-items: baseline; gap: var(--aira-sp-2);
+  min-inline-size: 0;
+}
+/* Pending steps sit at --aira-text-tertiary: 4.56:1 light / 6.51:1 dark on this
+   surface, so the quiet tier is legal here. It was not on the indigo wash (4.03:1) —
+   the neutral card is what buys the hierarchy back. */
+.label {
+  position: relative;
+  font: var(--aira-t-body-md);
+  line-height: 20px;
+  color: var(--aira-text-tertiary);
+  transition: color var(--aira-motion-base);
+}
+.label::after {                       /* strike-through, drawn not decorated, so it can animate */
+  content: "";
+  position: absolute;
+  inset-block-start: 50%;
+  inset-inline-start: 0;
+  block-size: 1px;
+  inline-size: 0;
+  background: currentColor;
+  transition: inline-size var(--aira-motion-base) ease-out;
+}
+
+.step.is-active .label {
+  font-weight: var(--aira-fw-medium);
+  color: var(--aira-text-primary);
+  /* neutral highlight travelling through the label — a coloured sweep on running
+     text reads as decoration and pushes the whole panel purple */
+  background-image: linear-gradient(
+    100deg,
+    var(--aira-text-primary) 38%,
+    var(--aira-text-tertiary) 50%,
+    var(--aira-text-primary) 62%
+  );
+  background-size: 280% 100%;
+  -webkit-background-clip: text;
+  background-clip: text;
+  -webkit-text-fill-color: transparent;
+  animation: sweep 2000ms linear infinite;
+}
+@keyframes sweep {
+  from { background-position: 140% 0; }
+  to   { background-position: -140% 0; }
+}
+
+.step.is-done .label { color: var(--aira-text-secondary); }
+.step.is-done .label::after { inline-size: 100%; }
+
+.dur {
+  margin-inline-start: auto;
+  flex: none;
+  font: var(--aira-t-caption);
+  color: var(--aira-text-tertiary);
+  font-variant-numeric: tabular-nums;
+}
+/* the duration is content, not decoration — it is hidden only while a step is
+   still pending, and never depends on a transition having run to be readable */
+.step:not(.is-active):not(.is-done) .dur { visibility: hidden; }
+
+/* --- the ten-second line --- */
+
+.act-note {
+  display: none;
+  align-items: center; gap: var(--aira-sp-2);
+  margin: var(--aira-sp-2) 0 0;
+  padding-inline-start: calc(20px + var(--aira-sp-3));
+  font: var(--aira-t-body-sm);
+  color: var(--aira-text-secondary);
+}
+/* stalled-work line: appears outright. A warning that depends on an animation
+   having run is a warning that can fail to arrive. */
+.act-note.is-shown { display: flex; }
+.act-note svg { flex: none; color: var(--aira-text-tertiary); }
+
+/* --- reduced motion: halt, never accelerate --- */
+
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after {
+    animation-duration: var(--aira-motion-reduced) !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: var(--aira-motion-reduced) !important;
+  }
+  .glyph .spin {
+    animation: none;
+    border-top-color: var(--aira-bg-brand);
+  }
+  .step.is-active .label {
+    background-image: none;
+    -webkit-text-fill-color: currentColor;
+  }
+}
+
+/* --- narrow surfaces --- */
+
+@media (max-width: 599px) {
+  body { padding: var(--aira-sp-4); }
+  .artifact { padding: var(--aira-sp-4); border-radius: var(--aira-radius-md); }
+  .act-toggle { inline-size: 44px; block-size: 44px; }
+  .aira-activity { max-inline-size: none; }
+}
+
+</style>
+</head>
+<body>
+
+<div class="demo">
+  <div class="demo-bar">
+    <h1>Agent activity — multi-step</h1>
+    <button class="btn" id="replay" type="button">Replay</button>
+  </div>
+
+  <div class="artifact">
+    <div class="artifact-head"><span class="caret" aria-hidden="true">▸</span> Query</div>
+
+    <div class="artifact-body">
+
+      <!-- ===================== component ===================== -->
+      <section class="aira-activity" id="activity" aria-label="aiRA activity">
+        <div class="act-head">
+          <!-- Canonical aiRA sparkle: geometry copied verbatim from aira-sparkle.svg
+               (aiRADS/design-system/html/components/logo.html). Do not redraw it.
+               Static — the mark is aiRA's identity, never a loading indicator. -->
+          <svg class="act-mark" width="18" height="18" viewBox="0 0 22 22" aria-hidden="true">
+            <defs>
+              <linearGradient id="airaSparkle" x1="4.5" y1="0" x2="27" y2="0" gradientUnits="userSpaceOnUse">
+                <stop class="grad-a" offset="0.255"/>
+                <stop class="grad-b" offset="1"/>
+              </linearGradient>
+            </defs>
+            <path fill="url(#airaSparkle)" d="M18 8L19.25 5.25L22 4L19.25 2.75L18 0L16.75 2.75L14 4L16.75 5.25L18 8ZM10.5 8.5L8 3L5.5 8.5L0 11L5.5 13.5L8 19L10.5 13.5L16 11L10.5 8.5ZM18 14L16.75 16.75L14 18L16.75 19.25L18 22L19.25 19.25L22 18L19.25 16.75L18 14Z"/>
+          </svg>
+
+          <h2 class="act-title" id="actTitle">Processing</h2>
+
+          <p class="act-meta">
+            <span id="actCount">0 of 6</span>
+            <span class="sep" aria-hidden="true">·</span>
+            <span id="actElapsed">0:00</span>
+          </p>
+
+          <button class="act-toggle" id="actToggle" type="button"
+                  aria-expanded="true" aria-controls="actSteps" aria-label="Collapse activity">
+            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor"
+                 stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <path d="m6 9 6 6 6-6"/>
+            </svg>
+          </button>
+        </div>
+
+        <ol class="act-steps" id="actSteps"></ol>
+
+        <p class="act-note" id="actNote">
+          <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor"
+               stroke-width="1.5" stroke-linecap="round" aria-hidden="true">
+            <circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/>
+          </svg>
+          Still working — taking longer than usual.
+        </p>
+      </section>
+      <!-- =================== /component ===================== -->
+
+    </div>
+  </div>
+
+</div>
+
+<!-- one dedicated announcer; meaningful units only -->
+<div class="sr-only" id="announcer" role="status" aria-live="polite" aria-atomic="true"></div>
+
+<script>
+(function () {
+  "use strict";
+
+  var STEPS = [
+    { label: "Reading your request",             ms: 1400 },
+    { label: "Checking schema and context docs", ms: 2100 },
+    { label: "Validating store and time period", ms: 1700 },
+    { label: "Building the query",               ms: 2400 },
+    { label: "Extracting data from query",       ms: 11200 },
+    { label: "Rendering the table",              ms: 1900 }
+  ];
+
+  var STALL_MS = 10000;   // the system's threshold for "still working"
+
+  var root      = document.getElementById("activity");
+  var listEl    = document.getElementById("actSteps");
+  var countEl   = document.getElementById("actCount");
+  var elapsedEl = document.getElementById("actElapsed");
+  var noteEl    = document.getElementById("actNote");
+  var announcer = document.getElementById("announcer");
+
+  var rows = [];
+  var runId = 0;
+  var startedAt = 0;
+  var stepStartedAt = 0;
+  var activeIndex = -1;
+  var clockTimer = null;
+  var stallTimer = null;
+  var leaveTimer = null;
+
+  var RING  = '<span class="ring"></span>';
+  var SPIN  = '<span class="spin"></span>';
+  var CHECK = '<svg class="check" width="18" height="18" viewBox="0 0 24 24" fill="none" ' +
+              'stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round">' +
+              '<circle cx="12" cy="12" r="9" opacity="0.45"/><path d="m8.5 12.2 2.4 2.4 4.6-5"/></svg>';
+
+  var settleTimer = null;
+
+  function build() {
+    listEl.innerHTML = "";
+    listEl.classList.remove("is-settled");
+    clearTimeout(settleTimer);
+    settleTimer = setTimeout(function () {
+      listEl.classList.add("is-settled");
+    }, STEPS.length * 60 + 320);
+    rows = STEPS.map(function (step, i) {
+      var li = document.createElement("li");
+      li.className = "step";
+      li.style.setProperty("--enter", (i * 60) + "ms");
+      li.style.setProperty("--dur", step.ms + "ms");
+      li.innerHTML =
+        '<span class="glyph" aria-hidden="true">' + RING + "</span>" +
+        '<span class="step-body">' +
+          '<span class="label">' + step.label + "</span>" +
+          '<span class="dur"></span>' +
+        "</span>";
+      listEl.appendChild(li);
+      return {
+        el: li,
+        glyph: li.querySelector(".glyph"),
+        dur: li.querySelector(".dur")
+      };
+    });
+  }
+
+  function fmtClock(ms) {
+    var total = Math.floor(ms / 1000);
+    return Math.floor(total / 60) + ":" + String(total % 60).padStart(2, "0");
+  }
+
+  function fmtSecs(ms) { return (ms / 1000).toFixed(1) + "s"; }
+
+  function setProgress(done) {
+    countEl.textContent = done + " of " + STEPS.length;
+  }
+
+  function announce(msg) { announcer.textContent = msg; }
+
+  /* The clock runs on an interval, not requestAnimationFrame: rAF pauses whenever
+     the surface stops painting, which would freeze the elapsed time and — worse —
+     silently skip the ten-second stalled-work threshold. */
+  function tick() {
+    var now = performance.now();
+    elapsedEl.textContent = fmtClock(now - startedAt);
+    if (activeIndex > -1) {
+      rows[activeIndex].dur.textContent = fmtSecs(now - stepStartedAt);
+    }
+  }
+
+  function startClock() { stopClock(); clockTimer = setInterval(tick, 100); tick(); }
+  function stopClock()  { if (clockTimer) { clearInterval(clockTimer); clockTimer = null; } }
+
+  function sleep(ms) {
+    return new Promise(function (resolve) { setTimeout(resolve, ms); });
+  }
+
+  function reset() {
+    clearTimeout(stallTimer);
+    clearTimeout(leaveTimer);
+    root.classList.remove("is-leaving", "is-gone");
+    elapsedEl.textContent = "0:00";
+    noteEl.classList.remove("is-shown");
+    activeIndex = -1;
+    setProgress(0);
+    build();
+  }
+
+  async function play() {
+    var id = ++runId;
+    reset();
+    startedAt = performance.now();
+    startClock();
+
+    await sleep(420);
+    if (id !== runId) return;
+
+    for (var i = 0; i < STEPS.length; i++) {
+      activeIndex = i;
+      stepStartedAt = performance.now();
+      rows[i].el.classList.add("is-active");
+      rows[i].glyph.innerHTML = SPIN;
+
+      // ten seconds of silence on one step reads as a hang, so say something
+      stallTimer = setTimeout(function () {
+        noteEl.classList.add("is-shown");
+        announce("Still working — taking longer than usual.");
+      }, STALL_MS);
+
+      await sleep(STEPS[i].ms);
+      if (id !== runId) return;
+
+      clearTimeout(stallTimer);
+      var took = performance.now() - stepStartedAt;
+      rows[i].el.classList.remove("is-active");
+      rows[i].el.classList.add("is-done");
+      rows[i].glyph.innerHTML = CHECK;
+      rows[i].dur.textContent = fmtSecs(took);
+      noteEl.classList.remove("is-shown");
+      activeIndex = -1;
+      setProgress(i + 1);
+      announce(STEPS[i].label + " — done. Step " + (i + 1) + " of " + STEPS.length + ".");
+    }
+
+    /* Finished: the clock stops, the announcer says so once — it lives outside the
+       panel, so the message survives the panel being removed — and the panel leaves. */
+    stopClock();
+    announce("Processing complete. " + STEPS.length + " steps in " +
+             fmtSecs(performance.now() - startedAt) + ".");
+
+    root.classList.add("is-leaving");
+    leaveTimer = setTimeout(function () { root.classList.add("is-gone"); }, 200); // --aira-motion-base
+
+    await sleep(2800);
+    if (id !== runId) return;
+    play();
+  }
+
+  document.getElementById("replay").addEventListener("click", function () { play(); });
+
+  document.getElementById("actToggle").addEventListener("click", function () {
+    var collapsed = root.classList.toggle("is-collapsed");
+    this.setAttribute("aria-expanded", String(!collapsed));
+    this.setAttribute("aria-label", collapsed ? "Expand activity" : "Collapse activity");
+  });
+
+  play();
+})();
+</script>
+</body>
+</html>
